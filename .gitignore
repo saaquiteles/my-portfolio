@@ -1,0 +1,8 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.impeccable/
+.agents/
+.github/modernize/.runtime/
+.env*

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "projects",
+    "title": "Projects",
+    "object": "Monitor",
+    "icon": "/assets/icons/projects.png",
+    "hitBoxPercent": {
+      "left": 38.8,
+      "top": 39.2,
+      "width": 19,
+      "height": 19
+    },
+    "labelTipPercent": {
+      "x": 48.3,
+      "y": 39
+    },
+    "entries": [
+      {
+        "label": "ICISPC 2025  /  CO-AUTHORED RESEARCH",
+        "heading": "Cockatiel Feather and Color Classification",
+        "body": "I co-authored a study that used a Raspberry Pi 4B, OpenCV, and SqueezeNet to classify five cockatiel feather and color mutations in real time.",
+        "links": [
+          { "label": "View thesis source on GitHub", "url": "https://github.com/saaquiteles/thesis-project" },
+          { "label": "Read the paper", "url": "https://doi.org/10.3233/ATDE251126" }
+        ]
+      },
+      {
+        "label": "REACT  /  REACT THREE FIBER  /  GSAP",
+        "heading": "3D Card Game",
+        "body": "A browser-based Punto Banco game with a 3D table, animated dealing, and drag-to-reveal cards. The rules engine runs independently of the 3D scene and has automated tests.",
+        "links": [
+          { "label": "View game source on GitHub", "url": "https://github.com/saaquiteles/baccarat" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "experience",
+    "title": "Experience",
+    "object": "Pinboard",
+    "icon": "/assets/icons/experience.png",
+    "hitBoxPercent": {
+      "left": 70.9,
+      "top": 18.3,
+      "width": 14,
+      "height": 26.5
+    },
+    "labelTipPercent": {
+      "x": 77.9,
+      "y": 18.5
+    },
+    "entries": [
+      {
+        "label": "SINCE JUN 2026  /  VERTERE GLOBAL SOLUTIONS",
+        "heading": "Sprint Zero Programmer/Analyst",
+        "body": "In the Sprint Zero training program, I build web features with Java, Spring Boot, Thymeleaf and React. I also practice unit testing."
+      },
+      {
+        "label": "MAY – JUL 2025  /  BRIDGE360",
+        "heading": "Software Developer Intern",
+        "body": "I connected React forms to backend services for account recovery, tested the features and documented changes for the team."
+      }
+    ]
+  },
+  {
+    "id": "skills",
+    "title": "Skills",
+    "object": "Bookshelf",
+    "icon": "/assets/icons/skills.png",
+    "hitBoxPercent": {
+      "left": 1.3,
+      "top": 15,
+      "width": 13.9,
+      "height": 50.7
+    },
+    "labelTipPercent": {
+      "x": 8.2,
+      "y": 32
+    },
+    "entries": [
+      {
+        "heading": "Web development",
+        "body": "Java, Spring Boot, Thymeleaf, React, Node.js and Express"
+      },
+      {
+        "heading": "Languages",
+        "body": "Java, JavaScript, TypeScript and Python"
+      },
+      {
+        "heading": "Data and APIs",
+        "body": "PostgreSQL, MongoDB, REST APIs and DTOs"
+      },
+      {
+        "heading": "Testing and tools",
+        "body": "JUnit, Mockito, Postman, Git, Docker and Linux"
+      }
+    ]
+  },
+  {
+    "id": "education",
+    "title": "Education",
+    "object": "Diploma",
+    "icon": "/assets/icons/education.png",
+    "hitBoxPercent": {
+      "left": 21,
+      "top": 18.4,
+      "width": 12.1,
+      "height": 17.9
+    },
+    "labelTipPercent": {
+      "x": 27,
+      "y": 18.5
+    },
+    "entries": [
+      {
+        "label": "MAPÚA UNIVERSITY  /  JAN 2026",
+        "heading": "BS in Computer Engineering",
+        "body": "I specialized in UNIX Administration at Mapúa University in Manila."
+      },
+      {
+        "label": "DATACAMP  /  AUG 2026",
+        "heading": "Associate Data Engineer",
+        "body": "My data skills include handling structured data, validating inputs and integrating APIs."
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "title": "About me",
+    "object": "Picture frame",
+    "icon": "/assets/icons/about.png",
+    "hitBoxPercent": {
+      "left": 87,
+      "top": 25.4,
+      "width": 11.9,
+      "height": 21.4
+    },
+    "labelTipPercent": {
+      "x": 92.2,
+      "y": 25.5
+    },
+    "entries": [
+      {
+        "label": "PROGRAMMER / ANALYST",
+        "heading": "Hi, I’m Sean Quiteles.",
+        "body": "Junior programmer currently grinding XP and working toward my personal goals. Side quests: playing games, looping favorite tracks, and geeking out over basketball."
+      }
+    ]
+  },
+  {
+    "id": "contact",
+    "title": "Contact",
+    "object": "Telephone",
+    "icon": "/assets/icons/contact.png",
+    "hitBoxPercent": {
+      "left": 66.4,
+      "top": 52.9,
+      "width": 10.4,
+      "height": 10.1
+    },
+    "labelTipPercent": {
+      "x": 72,
+      "y": 53.2
+    },
+    "intro": "Have a question about my work? Write a message below to start a draft in your email app.",
+    "entries": []
+  }
+]

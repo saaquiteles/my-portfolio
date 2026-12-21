@@ -1,0 +1,53 @@
+/* Optional design tokens. Fonts are served from public/assets. */
+@font-face {
+  font-family: "Dusk Pixel";
+  src: url("/assets/fonts/DuskPixel-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter/Inter_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter/Inter_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("/assets/fonts/dm-mono/DMMono_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --ink: #19162f;
+  --shadow: #100f21;
+  --paper: #fff5de;
+  --action: #86f3c6;
+  --star: #ffd674;
+  --close: #ff9d78;
+  --muted-on-dark: #d1c7e7;
+  --muted-on-light: #554b62;
+  --divider: #d7c8af;
+  --outline: #50436d;
+  --heading: "Dusk Pixel", monospace;
+  --body: "Inter", system-ui, sans-serif;
+  --metadata: "DM Mono", monospace;
+  --section-title-size: 38px;
+  --body-size: 20px;
+  --panel-max: 840px;
+  --panel-inset: 42px;
+  --grid-gap: 12px;
+  --pixel-shadow: 0 4px 0 var(--shadow);
+}
+@media (max-width: 959px) {
+  :root {
+    --section-title-size: 23px;
+    --body-size: 16px;
+    --panel-inset: 24px;
+  }
+}
