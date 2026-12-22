@@ -1,66 +1,119 @@
 ﻿'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { getPosition } from 'suncalc'
+import { manila } from './roomWeather'
+import PuppyFloor, { type Game } from './PuppyFloor'
+import type { BedPose } from './puppyArt'
 
 const messages = ['Woof! Thanks!', 'More, please!', 'Best pets!', 'Love you!', 'Happy pup!']
-const wag = [[4,105],[5,90],[6,105],[7,90]]
-const settle = [[8,300],[3,200],[9,120],[2,100]]
+type Pose = number | BedPose
+type Activity = 'pet' | 'idle' | 'settle' | Game
+type Step = { pose: Pose, duration: number }
 
-export default function Puppy() {
+const wag: Step[] = [4, 5, 6, 7].map(pose => ({ pose, duration: 100 }))
+
+export default function Puppy({ raining }: { raining: boolean }) {
   const timer = useRef<number | undefined>(undefined)
+  const idleCount = useRef(0)
   const [pets, setPets] = useState(0)
-  const [frame, setFrame] = useState(0)
-  const [animated, setAnimated] = useState(false)
+  const [activity, setActivity] = useState<Activity | null>(null)
+  const [step, setStep] = useState<Step | null>(null)
+  const [hearts, setHearts] = useState(false)
   const [response, setResponse] = useState('')
-  const happy = frame !== 0
-  const message = happy ? messages[(pets - 1) % messages.length] : 'Pet me!'
+  const busy = activity === 'feed' || activity === 'fetch'
 
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    function reset() {
-      window.clearTimeout(timer.current)
-      setFrame(0)
-    }
-    preference.addEventListener('change', reset)
-    return () => {
-      preference.removeEventListener('change', reset)
-      window.clearTimeout(timer.current)
-    }
-  }, [])
-
-  function pet() {
+  const play = useCallback((kind: Activity, steps: Step[]) => {
     window.clearTimeout(timer.current)
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setPets(pets + 1)
-    setAnimated(!reduced)
-    setResponse('The puppy ' + (reduced ? 'smiles' : 'wags its tail') + '. ' + messages[pets % messages.length])
-    const wake = happy ? [[8,90]] : [[2,110],[3,170]]
-    const frames = reduced ? [[6,3000]] : [...wake, ...Array.from({length: 5}, () => wag).flat(), ...settle]
-    function play(index: number) {
-      const pose = frames[index]
-      if (!pose) {
-        setFrame(0)
+    setActivity(kind)
+
+    function advance(index: number) {
+      const next = steps[index]
+      if (!next) {
+        setStep(null)
+        setActivity(null)
+        setHearts(false)
         return
       }
-      setFrame(pose[0])
-      timer.current = window.setTimeout(() => play(index + 1), pose[1])
+      setStep(next)
+      timer.current = window.setTimeout(() => advance(index + 1), next.duration)
     }
-    play(0)
+
+    advance(0)
+  }, [])
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  useEffect(() => {
+    if (activity) return
+    const { altitude } = getPosition(new Date(), manila.latitude, manila.longitude)
+    const wait = altitude < 0 ? 65000 : raining ? 16000 : 25000
+    const idleTimer = window.setTimeout(() => {
+      const watchRain = raining && idleCount.current++ % 2 === 0
+      play('idle', watchRain
+        ? [{ pose: 'watch', duration: 2800 }]
+        : [{ pose: 'stretch', duration: 850 }, { pose: 'yawn', duration: 1000 }])
+    }, wait)
+    return () => window.clearTimeout(idleTimer)
+  }, [activity, raining, play])
+
+  function pet() {
+    if (busy) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const message = messages[pets % messages.length]
+    const bellyRub = (pets + 1) % 3 === 0
+    setPets(pets + 1)
+    setHearts(!reduced)
+    setResponse(bellyRub ? 'The puppy rolls over for a belly rub.' : `The puppy is happy. ${message}`)
+    if (bellyRub) {
+      play('pet', [{ pose: 'belly', duration: 1600 }, { pose: 7, duration: 550 }])
+    } else {
+      play('pet', reduced ? [{ pose: 6, duration: 1400 }] : [
+        { pose: 3, duration: 170 }, ...wag, ...wag, { pose: 8, duration: 650 },
+      ])
+    }
   }
 
+  function startGame(kind: Game) {
+    if (busy) return
+    window.clearTimeout(timer.current)
+    setHearts(false)
+    setActivity(kind)
+    setStep(null)
+    setResponse(kind === 'feed' ? 'The puppy heads to the bowl to eat.' : 'The puppy chases the ball.')
+  }
+
+  const finishGame = useCallback(() => {
+    setResponse(activity === 'feed' ? 'The puppy finished eating and returned to bed.' : 'The puppy brought the ball back to bed.')
+    play('settle', window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? [{ pose: 6, duration: 650 }]
+      : [...wag, { pose: 8, duration: 280 }, { pose: 2, duration: 180 }])
+  }, [activity, play])
+
+  const pose = busy ? 3 : step?.pose ?? 0
+  const specialPose = typeof pose === 'string' ? pose : undefined
+
   return <>
-    <button id="puppy" type="button" aria-label="Pet the Rottweiler puppy"
-      className={happy ? 'happy' : undefined} onClick={pet}>
-      <span className="pup" aria-hidden="true" style={{backgroundPosition: frame / 9 * 100 + '% 0'}} />
-      {!happy && (
+    <button id="puppy" type="button" aria-label="Pet the Rottweiler puppy" aria-disabled={busy}
+      data-activity={activity ?? 'sleep'}
+      className={activity === 'pet' ? 'happy' : undefined} onClick={pet}>
+      {typeof pose === 'number' && <span className="pup" data-pose={pose} aria-hidden="true"
+        style={pose ? { backgroundPosition: `${pose / 9 * 100}% 0` } : undefined} />}
+      {!activity && (
         <span className="sleep-effect" aria-hidden="true"><span>Z</span><span>Z</span><span>Z</span></span>
       )}
-      <span className="bubble" aria-hidden="true"><img src="/assets/icons/heart.png" alt="" />{message}</span>
+      {!busy && activity !== 'settle' && (
+        <span className="bubble" aria-hidden="true"><img src="/assets/icons/heart.png" alt="" />
+          {activity === 'pet' ? pose === 'belly' ? 'Belly rub!' : messages[(pets - 1) % messages.length] : 'Pet me!'}
+        </span>
+      )}
       <span key={pets} className="love" aria-hidden="true">
-        {happy && animated && Array.from({length: 5}, (_, i) =>
+        {hearts && Array.from({length: 5}, (_, i) =>
           <img key={i} src="/assets/icons/heart.png" alt="" style={{'--i': i} as CSSProperties} />)}
       </span>
     </button>
+    <PuppyFloor game={busy ? activity : null} onStart={startGame} onFinish={finishGame}
+      pose={specialPose} duration={specialPose ? step?.duration : undefined} />
     <span className="visually-hidden" role="status" aria-live="polite">{response}</span>
   </>
 }

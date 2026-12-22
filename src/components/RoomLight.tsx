@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { preload } from 'react-dom'
 import { getPosition } from 'suncalc'
 import { clamp, clearWeather, createRainMask, fetchRoomWeather, manila, paintWeather, type RoomWeather } from './roomWeather'
 
@@ -8,6 +9,7 @@ const skyOutline =
   'M879 53H899V131H856Z M911 53H1028V131H911Z M1043 53H1145V131H1043Z M1158 53H1179L1198 131H1158Z ' +
   'M853 144H1028V259H1000V235H979V256H963V218H938V253H931V237H898V220L886 201L857 190L880 166L844 170Z ' +
   'M1043 144H1202L1223 199L1186 196L1210 223L1170 254L1156 166L1142 254H1125V236H1096V257H1043Z'
+const roomImageUrl = '/assets/room-day.png'
 
 // All drawing coordinates refer to the full panorama, including the side walls.
 function paint(ctx: CanvasRenderingContext2D, image: HTMLImageElement, now: Date, panes: Path2D, weather: RoomWeather) {
@@ -24,6 +26,11 @@ function paint(ctx: CanvasRenderingContext2D, image: HTMLImageElement, now: Date
   const overcast = Math.max(weather.cloudCover, weather.rain)
   const directLight = 1 - overcast * 0.95
   const strength = clamp((degrees + 0.833) / 6) * directLight
+
+  // Carry the window light into the foreground, leaving the text controls legible.
+  const room = ctx.canvas.parentElement
+  room?.style.setProperty('--pet-light', String(0.68 + daylight * 0.32 - overcast * daylight * 0.13))
+  room?.style.setProperty('--pet-shadow', `${Math.round(-west * strength * 9)}%`)
 
   ctx.drawImage(image, 0, 0, 2024, 778)
   ctx.fillStyle = `rgba(10, 12, 54, ${0.64 * (1 - daylight)})`
@@ -122,7 +129,8 @@ function paint(ctx: CanvasRenderingContext2D, image: HTMLImageElement, now: Date
   return daylight
 }
 
-export default function RoomLight() {
+export default function RoomLight({ onRainChange }: { onRainChange: (raining: boolean) => void }) {
+  preload(roomImageUrl, { as: 'image', fetchPriority: 'high' })
   const canvas = useRef<HTMLCanvasElement>(null)
   const atmosphere = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -172,6 +180,7 @@ export default function RoomLight() {
         const current = await fetchRoomWeather(controller.signal)
         if (!controller.signal.aborted) {
           weather = current
+          onRainChange(current.rain > 0)
           refresh()
         }
       } catch {
@@ -187,7 +196,7 @@ export default function RoomLight() {
     }
 
     image.onload = refresh
-    image.src = '/assets/room-day.png'
+    image.src = roomImageUrl
     const timer = window.setInterval(refresh, 30000)
     const weatherTimer = window.setInterval(refreshWeather, 15 * 60 * 1000)
     void refreshWeather()
@@ -202,7 +211,7 @@ export default function RoomLight() {
       document.removeEventListener('visibilitychange', visibilityChanged)
       reducedMotion.removeEventListener('change', refresh)
     }
-  }, [])
+  }, [onRainChange])
 
   return <>
     <canvas ref={canvas} className="art" width={2024} height={778}

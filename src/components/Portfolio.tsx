@@ -25,6 +25,7 @@ export default function Portfolio() {
   const title = useRef<HTMLHeadingElement>(null)
   const roomHeading = useRef<HTMLHeadingElement>(null)
   const [fragment, setFragment] = useState('')
+  const [raining, setRaining] = useState(false)
   const selected = sections.find(section => section.id === fragment)
   const next = selected && sections[(sections.indexOf(selected) + 1) % sections.length]
 
@@ -92,9 +93,9 @@ export default function Portfolio() {
   <main>
     <div className="scene">
       <div className="room">
-        <RoomLight />
+        <RoomLight onRainChange={setRaining} />
         <div id="objects">{buttons(true)}</div>
-        <Puppy />
+        <Puppy raining={raining} />
       </div>
 
     </div>
