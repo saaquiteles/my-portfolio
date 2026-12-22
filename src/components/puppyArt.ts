@@ -278,9 +278,19 @@ export function bedPose(ctx: Context, strip: HTMLImageElement, pose: BedPose, pr
     head(ctx, strip, true)
   } else {
     const yawning = pose === 'yawn'
+    // Continue the shoulder behind the moving head, including its top outline.
+    ctx.fillStyle = ink
+    ctx.fillRect(36, 20, 15, 14)
+    ctx.fillStyle = coat
+    ctx.fillRect(36, 22, 15, 12)
+    ctx.fillStyle = light
+    ctx.fillRect(43, 22, 8, 2)
     // Keep the paws and chest exactly where they are on the bed.
     sprite(ctx, strip, 3, 49, 20, 36, 32, 49, 20)
     sprite(ctx, strip, 3, 5, 32, 44, 20, 5, 32)
+    // The moving collar supplies the tag. Cover its resting copy on the chest.
+    ctx.fillStyle = tan
+    ctx.fillRect(25, 36, 7, 3)
     const glance = yawning ? 0 : Math.round(lift * 4 + sway)
     ctx.translate(27 - glance, 20 - Math.round(lift * 2))
     head(ctx, strip, yawning)

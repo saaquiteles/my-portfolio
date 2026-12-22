@@ -7,3 +7,4 @@ next-env.d.ts
 .github/modernize/.runtime/
 .env*
 .codex/
+out/
