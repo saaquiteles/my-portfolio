@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { sections, type Section } from '../data/sections'
 import Puppy from './Puppy'
+import RoomLight from './RoomLight'
 
 const resumeUrl = '/sean-quiteles-resume.pdf'
 const gamingProfiles = [
@@ -91,7 +92,7 @@ export default function Portfolio() {
   <main>
     <div className="scene">
       <div className="room">
-        <img className="art" alt="A pixel-art workspace at sunset overlooking the city." width="1672" height="941" src="/assets/room.png" fetchPriority="high" />
+        <RoomLight />
         <div id="objects">{buttons(true)}</div>
         <Puppy />
       </div>

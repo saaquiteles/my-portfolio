@@ -16,7 +16,7 @@
     },
     "entries": [
       {
-        "label": "ICISPC 2025  /  CO-AUTHORED RESEARCH",
+        "label": "ICISPC 2025  /  CO-AUTHORED RESEARCH  /  PYTHON",
         "heading": "Cockatiel Feather and Color Classification",
         "body": "I co-authored a study that used a Raspberry Pi 4B, OpenCV, and SqueezeNet to classify five cockatiel feather and color mutations in real time.",
         "links": [
@@ -30,6 +30,14 @@
         "body": "A browser-based Punto Banco game with a 3D table, animated dealing, and drag-to-reveal cards. The rules engine runs independently of the 3D scene and has automated tests.",
         "links": [
           { "label": "View game source on GitHub", "url": "https://github.com/saaquiteles/baccarat" }
+        ]
+      },
+      {
+        "label": "NEXT.JS  /  REACT  /  TYPESCRIPT",
+        "heading": "Sean’s Desk",
+        "body": "I built this interactive web portfolio as a pixel-art room. Clickable objects open sections, the room lighting follows the sun in Manila, and a pettable Rottweiler reacts with sprite animations.",
+        "links": [
+          { "label": "View portfolio source on GitHub", "url": "https://github.com/saaquiteles/my-portfolio" }
         ]
       }
     ]
@@ -53,12 +61,12 @@
       {
         "label": "SINCE JUN 2026  /  VERTERE GLOBAL SOLUTIONS",
         "heading": "Sprint Zero Programmer/Analyst",
-        "body": "In the Sprint Zero training program, I build web features with Java, Spring Boot, Thymeleaf and React. I also practice unit testing."
+        "body": "I build server-side applications with Java, Spring Boot, and Thymeleaf, design REST APIs using DTOs, and develop React interfaces. I practice unit testing with JUnit and Mockito and train in integrating AI agents into software development workflows."
       },
       {
         "label": "MAY – JUL 2025  /  BRIDGE360",
         "heading": "Software Developer Intern",
-        "body": "I connected React forms to backend services for account recovery, tested the features and documented changes for the team."
+        "body": "I built and integrated email verification and password reset features for a MERN application. I tested and debugged the features, documented changes, and presented updates during weekly Agile sprints."
       }
     ]
   },
@@ -88,11 +96,11 @@
       },
       {
         "heading": "Data and APIs",
-        "body": "PostgreSQL, MongoDB, REST APIs and DTOs"
+        "body": "PostgreSQL, MongoDB, REST APIs, DTO design, API integration, and structured data validation"
       },
       {
         "heading": "Testing and tools",
-        "body": "JUnit, Mockito, Postman, Git, Docker and Linux"
+        "body": "JUnit, Mockito, Postman, Git, GitHub, Docker, Linux, OpenCV, and Visual Studio Code"
       }
     ]
   },
@@ -113,14 +121,19 @@
     },
     "entries": [
       {
-        "label": "MAPÚA UNIVERSITY  /  JAN 2026",
+        "label": "MAPÚA UNIVERSITY  /  AUG 2018 – JAN 2026",
         "heading": "BS in Computer Engineering",
         "body": "I specialized in UNIX Administration at Mapúa University in Manila."
       },
       {
         "label": "DATACAMP  /  AUG 2026",
         "heading": "Associate Data Engineer",
-        "body": "My data skills include handling structured data, validating inputs and integrating APIs."
+        "body": "DataCamp certification covering structured data processing, input validation, and API integration."
+      },
+      {
+        "label": "JAPAN  /  NOV 2024",
+        "heading": "International Technology Site Visits",
+        "body": "I explored automation, sensing, and precision manufacturing at Toyota Technological Institute and Omron Corporation and attended seminars on robotics and smart manufacturing."
       }
     ]
   },

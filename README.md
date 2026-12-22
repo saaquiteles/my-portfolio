@@ -1,4 +1,4 @@
-# Sean?s Desk
+# My Portfolio
 
 A point-and-click pixel-art portfolio built with Next.js App Router, React, and TypeScript.
 
@@ -25,6 +25,10 @@ The home route renders the portfolio?s initial HTML at build time. React handles
 ## Share a section
 
 Open a section and copy the address to share it directly. For example, `/#projects` opens Projects. The browser’s Back and Forward buttons retrace the room and section panels.
+
+## Room weather
+
+The room uses [Open-Meteo](https://open-meteo.com/) weather data for Manila to animate clouds and rain. It checks for new conditions every 15 minutes while the page is visible.
 
 ## Build and serve
 

@@ -12,13 +12,15 @@
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "suncalc": "^1.9.0"
   },
   "devDependencies": {
-    "typescript": "6.0.3",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "@types/suncalc": "^1.9.2",
+    "typescript": "6.0.3"
   },
   "description": "A point-and-click pixel-art portfolio built with Next.js App Router, React, and TypeScript.",
   "main": "index.js",

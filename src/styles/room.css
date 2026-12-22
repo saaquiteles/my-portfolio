@@ -27,8 +27,9 @@ header{background:var(--ink);position:relative;z-index:2;box-shadow:0 3px 0 var(
 .mint,.tile[data-section=projects]{--bg:var(--action)}
 main{position:relative;width:var(--stage);margin:auto}
 .scene{position:relative;--puppy-left:76.196%}
-.room{position:relative;isolation:isolate}
-.art{width:100%;height:auto;image-rendering:auto}
+.room{position:relative;isolation:isolate;aspect-ratio:1672/941;overflow:clip}
+.art{position:absolute;inset:0 auto 0 -21.3%;width:146.36%;height:100%;pointer-events:none;background:url('/assets/room-day.png') center/cover}
+.weather-window{position:absolute;left:35.104%;top:5.141%;width:36.156%;height:48.201%;pointer-events:none}
 .hotspot{position:absolute;z-index:1}
 .tag,.bubble{position:absolute;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:10px;line-height:1.15;color:var(--paper);background:var(--ink);border:2px solid var(--paper);box-shadow:0 3px 0 var(--shadow);font-size:clamp(.94rem,1.25vw,1.185rem);font-weight:700;min-height:41px;padding:9px clamp(12px,1.25vw,21px);transform:translate(-50%,calc(-100% - 15px));transition:transform .14s ease-out}
 .tag:before{content:'';width:.85em;height:.85em;background:var(--star);clip-path:polygon(40% 0,60% 0,60% 29%,72% 29%,72% 41%,100% 41%,100% 60%,72% 60%,72% 72%,60% 72%,60% 100%,40% 100%,40% 72%,29% 72%,29% 60%,0 60%,0 41%,29% 41%,29% 29%,40% 29%)}
@@ -166,10 +167,7 @@ article h3{font-size:1.72rem;line-height:1.23;letter-spacing:-.02em}
    filter:blur(24px);
  }
  .scene{width:var(--scene-width)}
- .room::before{
-   content:"";position:absolute;inset:0 auto 0 -21.3%;width:146.36%;pointer-events:none;
-   background:url('/assets/room-panorama.png') center/100% 100% no-repeat;
- }
+ .room{overflow:visible}
  .head-inner{container-type:inline-size;max-width:max(960px,var(--scene-width))}
  .name h1{font-size:clamp(1.42rem,2.27cqw,2rem)}
  .name span{font-size:clamp(.91rem,1.41cqw,1.22rem)}
